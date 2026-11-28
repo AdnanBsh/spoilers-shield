@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; font-family: system-ui, sans-serif; padding: 16px; margin: 0; color: #1a1a1a; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  h1 { font-size: 16px; margin: 0; }
+  .switch { position: relative; width: 40px; height: 22px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #ccc; border-radius: 22px; cursor: pointer; transition: .2s; }
+  .slider:before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+  input:checked + .slider { background: #2563eb; }
+  input:checked + .slider:before { transform: translateX(18px); }
+  .row { display: flex; gap: 6px; margin-bottom: 10px; }
+  input[type=text] { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; font-size: 13px; }
+  button.alt { background: #eef2ff; color: #1e40af; width: 100%; margin-bottom: 6px; }
+  #chips { display: flex; flex-wrap: wrap; gap: 5px; max-height: 100px; overflow-y: auto; margin: 10px 0; }
+  .chip { background: #f1f5f9; border-radius: 12px; padding: 2px 4px 2px 9px; font-size: 12px; display: flex; align-items: center; }
+  .chip button { background: none; color: #777; padding: 0 5px; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #666; }
+  .foot label { display: flex; align-items: center; gap: 5px; }
+  .link { background: none; color: #b91c1c; padding: 0; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>🛡️ Spoiler Shield</h1>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+
+  <button class="alt" id="presetCore">Add Doomsday keywords</button>
+  <button class="alt" id="presetMore">Add characters &amp; actors too</button>
+
+  <div class="row" style="margin-top:10px">
+    <input id="kw" type="text" placeholder="Add keyword (comma for many)">
+    <button id="add">Add</button>
+  </div>
+
+  <div id="chips"></div>
+
+  <div class="foot">
+    <label><input type="checkbox" id="hide"> Hide instead of blur</label>
+    <button class="link" id="clear">Clear all</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
